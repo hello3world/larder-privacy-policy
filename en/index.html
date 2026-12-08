@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Published version of the Larder privacy policy.
+     Edits must be applied to index.html (RU) and en/index.html (EN) together. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy of the Larder app</title>
+    <meta name="description" content="Privacy policy of the Larder mobile application (Android, app.larder.mobile)." />
+    <link rel="canonical" href="https://hello3world.github.io/larder-privacy-policy/en/" />
+    <link rel="alternate" hreflang="ru" href="https://hello3world.github.io/larder-privacy-policy/" />
+    <link rel="alternate" hreflang="en" href="https://hello3world.github.io/larder-privacy-policy/en/" />
+    <link rel="stylesheet" href="../assets/privacy.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="brand">Larder</p>
+      <nav class="lang" aria-label="Language selection">
+        <a href="../">Русский</a>
+        <a href="./" aria-current="true">English</a>
+      </nav>
+    </header>
+    <main class="policy">
+      <h1>Privacy Policy of the Larder app</h1>
+      <p class="meta">
+        <span>Effective date: <strong>2026-12-08</strong></span>
+        <span>App version: <strong>1.0.0</strong> (<code>app.larder.mobile</code>)</span>
+      </p>
+      <p>This privacy policy describes what data the Larder mobile application (Android, package identifier <code>app.larder.mobile</code>) processes, what data it does not process, and how the user controls that processing.</p>
+      <p>Larder is an app for keeping track of household groceries, recipes, shopping lists and meal plans. It is built local-first: the core scenarios work without registration, without a network connection and without transferring any user data. The only feature that sends data outside the device is the optional AI recognition (section 3).</p>
+      <section id="section-1">
+        <h2>1. Data that stays on the device only</h2>
+        <p>The following data is created and stored exclusively in the app's private storage (a local SQLite database) on the user's device and is never transferred to the developer:</p>
+        <ul>
+          <li><strong>kitchen content</strong>: recipes (names, ingredients, steps, categories, tags, servings, notes), pantry items (product, quantity, unit, purchase and expiry dates), shopping lists and their items, meal plans by day, cooking records and consumed ingredients;</li>
+          <li><strong>household</strong>: name, number of members, dietary preferences;</li>
+          <li><strong>app settings</strong>: interface language, measurement system (metric or imperial), the flag recording whether sample data is present;</li>
+          <li><strong>reference content</strong>: product categories and the product catalogue shipped with the app. This data is not personal;</li>
+          <li><strong>service state</strong>: the device identifier (section 3), the queue of unsent changes and the synchronisation cursors. Cloud synchronisation is not provided in the current version, so the change queue stays on the device.</li>
+        </ul>
+        <p>The app collects no telemetry and keeps no crash journal: it contains no analytics, advertising or third-party tracking SDKs, and no means of automatically sending error reports.</p>
+        <p>Automatic backup of app data by the operating system is disabled (<code>android:allowBackup="false"</code>): local copies are not transferred to the device's cloud services.</p>
+        <p>Uninstalling the app deletes all of the data listed above irrecoverably. A partial deletion is performed inside the app: Settings → "Danger zone" → "Delete data on this device". The exact scope of what is deleted and what is kept is described in section 4.</p>
+      </section>
+      <section id="section-2">
+        <h2>2. Data that can leave the device</h2>
+        <p>Data is transferred outside the device only in the following cases:</p>
+        <ol>
+          <li><strong>AI recognition — only on an explicit user action.</strong> Pressing the text-recognition button or the microphone button. What is sent and how it is processed is described in section 3.</li>
+          <li><strong>Export — only on an explicit user action.</strong> When the user chooses to export, the generated JSON or CSV file is handed over by the operating system to the app the user selected. The developer does not receive or store that file.</li>
+          <li><strong>Support request — only on an explicit user action.</strong> Pressing the corresponding button opens a mail client; the user composes and sends the message content themselves.</li>
+        </ol>
+        <p>The app has no other data transfer channels. It contains no advertising, analytics or third-party tracking SDKs.</p>
+      </section>
+      <section id="section-3">
+        <h2>3. AI recognition: data composition and sending conditions</h2>
+        <p>AI recognition is <strong>optional</strong>. All core features of the app — pantry, recipes, shopping list, meal plan and cooking — work without it and without a network connection. Recognition runs only on an explicit button press and is never started automatically.</p>
+        <p>The app sends to the developer's intermediate service only what the user has explicitly submitted for recognition:</p>
+        <ul>
+          <li>the <strong>text</strong> typed into the recognition field (no more than 2000 characters), or the <strong>audio recording</strong> made through the microphone (no more than 25 MB; wav, mp3, m4a, ogg, webm);</li>
+          <li>a <strong>language hint</strong> (Russian or English), if one is given;</li>
+          <li><strong>service headers</strong>: the device identifier, the app version and the platform name.</li>
+        </ul>
+        <p>The app <strong>does not send</strong> the contents of your pantry, recipes, shopping lists, meal plans or cooking records, the household name, nor your name, email address, phone number, geolocation, photographs or advertising identifiers (IDFA, AndroidID, IMEI, MAC).</p>
+        <p>The <strong>device identifier</strong> is a randomly generated UUID created on the first install of the app. It is not an advertising identifier, is not linked to the user's identity and does not make it possible to establish that identity. The intermediate service uses it only as a rate-limit key (abuse protection) and <strong>does not forward it to the AI provider</strong>.</p>
+        <p><strong>The developer's intermediate service does not store data.</strong> It has no database, creates no user session, keeps no request history and caches no content. Its log records only the HTTP method, path, response status, request identifier and processing duration — never the request body, never the recognized text and never the audio recording.</p>
+        <p>The intermediate service forwards the submitted text or recording to a <strong>third-party recognition service (the AI provider)</strong>, which produces the result. The retention periods and conditions on the AI provider's side are not confirmed by this policy: they are governed by the agreement with the provider and can be clarified on request to the contact address in section 8.</p>
+        <p>The audio recording is <strong>deleted from the device</strong> immediately after being sent; on the next app launch an additional sweep removes any incomplete recordings left behind by a crash.</p>
+        <p>The recognition result is a <strong>draft</strong>. It does not change your data automatically: the app shows it on screen, and an entry is created only after the user has reviewed and confirmed it.</p>
+        <p>All requests are made over HTTPS only. If no AI service address is configured in the build, the recognition controls are not shown at all and no data is sent to a server.</p>
+      </section>
+      <section id="section-4">
+        <h2>4. How to withdraw consent and delete data</h2>
+        <ul>
+          <li><strong>Opting out of AI recognition.</strong> There is no separate switch in the current version: recognition happens only on an explicit press, so it is enough not to use those buttons. All manual input paths remain available and are not restricted in any way.</li>
+          <li><strong>"Delete data on this device"</strong> (Settings → "Danger zone") removes all recipes, pantry items, shopping lists, meal plans, cooking records, household data, the products and recipe categories you created, and the queue of unsent changes. Before you confirm, the app shows how many pending changes will be lost and suggests exporting first.</li>
+          <li><strong>What is kept after that deletion:</strong> the device identifier, the selected interface language, the measurement system, the reference product catalogue shipped with the app and the service synchronisation cursors. The device identifier is kept deliberately: it is tied to the app installation, not to your data. Complete removal is achieved by uninstalling the app.</li>
+          <li><strong>Uninstalling the app</strong> from the device deletes all local data, including the items listed above (section 1).</li>
+          <li><strong>A request for a copy or for deletion</strong> of data received by the developer is sent to the contact address in section 8 and is processed within 30 calendar days. Because the intermediate service does not store request bodies (section 3), there is no archive of your texts or recordings on the developer's side to delete.</li>
+        </ul>
+      </section>
+      <section id="section-5">
+        <h2>5. Accounts</h2>
+        <p>The current version of the app requires no registration and creates no accounts. It contains no input forms for name, email address, phone number or password. The app works in guest mode: all data is stored on the device only.</p>
+        <p>Synchronisation of data between devices is not provided in the current version. If it is introduced, this policy will be updated before that feature ships.</p>
+      </section>
+      <section id="section-6">
+        <h2>6. Android permissions</h2>
+        <p>The app requests the following permissions:</p>
+        <ul>
+          <li><strong>internet access (<code>INTERNET</code>)</strong> — required for AI recognition and for opening external links (email, the page of this policy);</li>
+          <li><strong>audio recording (<code>RECORD_AUDIO</code>)</strong> — used only for voice input. It is requested at the moment the microphone button is pressed; if you decline it, voice recognition is unavailable while text input is preserved. No background recording, listening or transmission of audio takes place;</li>
+          <li><strong>audio settings modification (<code>MODIFY_AUDIO_SETTINGS</code>)</strong> — accompanies audio recording;</li>
+          <li><strong>read and write external storage (<code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>)</strong> — requested only on devices with Android 12 and below (<code>maxSdkVersion="32"</code> restriction) and needed by the system "Share" sheet when exporting. Not requested on Android 13 and newer;</li>
+          <li><strong>network state, vibrate and wake lock (<code>ACCESS_NETWORK_STATE</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>)</strong> — added by the platform libraries the app is built on. They are not used to identify, track or collect data about the user.</li>
+        </ul>
+        <p>The app <strong>does not request</strong> access to location, camera, contacts, calendar, SMS or the call log, does not request the notification permission, access to the installed app list or access to all files, does not request permission to display over other windows, and does not use Accessibility services.</p>
+        <p>Transfer of data over unencrypted HTTP is prohibited in the published build: the <code>android:usesCleartextTraffic</code> attribute is not set, and for apps targeting API level 28 and above unencrypted traffic is forbidden by the platform by default. Network requests are made over HTTPS only.</p>
+      </section>
+      <section id="section-7">
+        <h2>7. Children</h2>
+        <p>The app is addressed to adult users who run a household and is not intended for persons under 18. The app does not knowingly collect children's data and contains no features aimed at a child audience.</p>
+      </section>
+      <section id="section-8">
+        <h2>8. Who processes the data and how to contact us</h2>
+        <p>The developer of the Larder app.</p>
+        <p>Contact address for privacy questions, data deletion requests and complaints: <strong>epaulovich3@gmail.com</strong></p>
+        <p>The same address is used for in-app support requests (Settings → "About" → "Contact support").</p>
+      </section>
+      <section id="section-9">
+        <h2>9. Changes to this policy</h2>
+        <p>When the composition of the processed data or the processing methods change, this policy is updated. The updated version is published at the same address with a replaced effective date, and inside the app — in the next build. Material changes are additionally noted in the app's "What's New" text in the store.</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>Published version of the privacy policy of the Larder app.</p>
+      <p>
+        Larder · <code>app.larder.mobile</code> ·
+        <a href="mailto:epaulovich3@gmail.com">epaulovich3@gmail.com</a>
+      </p>
+    </footer>
+  </body>
+</html>
