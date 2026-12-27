@@ -23,20 +23,20 @@
     <main class="policy">
       <h1>Privacy Policy of the Larder app</h1>
       <p class="meta">
-        <span>Effective date: <strong>2026-12-26</strong></span>
+        <span>Effective date: <strong>2026-12-27</strong></span>
         <span>App version: <strong>1.0.0</strong> (<code>app.larder.app</code>)</span>
       </p>
       <section id="data-deletion" class="deletion">
         <h2>How to request data deletion in the Larder app</h2>
         <p><strong>Step-by-step instructions:</strong></p>
         <ol>
-          <li><strong>Delete data on the device.</strong> Open Larder → Settings → "Danger zone" → "Delete data on this device". Recipes, pantry items, shopping lists, meal plans, cooking records, household data, the products and recipe categories you created, and the queue of unsent changes are deleted immediately.</li>
+          <li><strong>Delete data on the device.</strong> Open Larder → Settings → "Danger zone" → "Delete data on this device". Recipes, pantry items, shopping lists, meal plans, cooking records, household data, the products and recipe categories you created, recipe photos and product photo-icons, and the queue of unsent changes are deleted immediately.</li>
           <li><strong>Remove the remaining local data.</strong> To also delete the device identifier, the selected interface language, the measurement system, the reference product catalogue and the synchronisation cursors, uninstall the Larder app from the device.</li>
           <li><strong>Request deletion of data received by the developer.</strong> Send a request to <a href="mailto:epaulovich3@gmail.com">epaulovich3@gmail.com</a>, mention that it concerns the Larder app and describe which data should be deleted. The request is processed within 30 calendar days. Text and audio recordings submitted for AI recognition are not stored by the intermediate service (section 3), so there is no archive of that data on the developer's side.</li>
         </ol>
         <p><strong>Which data is deleted, which is retained, and for how long:</strong></p>
         <ul>
-          <li><strong>Kitchen content and household data</strong> (recipes, pantry items, shopping lists and their items, meal plans, cooking records, the household name, number of members and dietary preferences, products and recipe categories you created, the queue of unsent changes): deleted by "Delete data on this device" or by uninstalling the app — immediately and irrecoverably; the developer does not store them.</li>
+          <li><strong>Kitchen content and household data</strong> (recipes, pantry items, shopping lists and their items, meal plans, cooking records, the household name, number of members and dietary preferences, products and recipe categories you created, recipe photos and product photo-icons, the queue of unsent changes): deleted by "Delete data on this device" or by uninstalling the app — immediately and irrecoverably; the developer does not store them.</li>
           <li><strong>Device identifier</strong>: after on-device data deletion it remains on the device until the app is uninstalled; it is not stored on the developer's side — it is used only in the intermediate service's memory for rate limiting (section 3).</li>
           <li><strong>Settings and service state</strong> (interface language, measurement system, reference product catalogue, synchronisation cursors): remain on the device after on-device data deletion until the app is uninstalled.</li>
           <li><strong>Text and audio recordings submitted for AI recognition</strong>: the developer's intermediate service does not store request bodies or content (section 3); retention periods and conditions on the AI provider's side are governed by the agreement with the provider and can be clarified at the contact address in section 8.</li>
@@ -56,6 +56,7 @@
           <li><strong>reference content</strong>: product categories and the product catalogue shipped with the app. This data is not personal;</li>
           <li><strong>service state</strong>: the device identifier (section 3), the queue of unsent changes and the synchronisation cursors. Cloud synchronisation is not provided in the current version, so the change queue stays on the device.</li>
         </ul>
+        <p>Recipe photos and product photo-icons are stored only in the app's private storage on the device (files in the app's private folder), are not uploaded to a server and are not included in the export file (section 2).</p>
         <p>The app collects no telemetry and keeps no crash journal: it contains no analytics, advertising or third-party tracking SDKs, and no means of automatically sending error reports.</p>
         <p>Automatic backup of app data by the operating system is disabled (<code>android:allowBackup="false"</code>): local copies are not transferred to the device's cloud services.</p>
         <p>Uninstalling the app deletes all of the data listed above irrecoverably. A partial deletion is performed inside the app: Settings → "Danger zone" → "Delete data on this device". The exact scope of what is deleted and what is kept is described in section 4.</p>
@@ -65,8 +66,8 @@
         <p>Data is transferred outside the device only in the following cases:</p>
         <ol>
           <li><strong>AI recognition — only on an explicit user action.</strong> Pressing the text-recognition button or the microphone button. What is sent and how it is processed is described in section 3.</li>
-          <li><strong>Export — only on an explicit user action.</strong> When the user chooses to export, the generated JSON or CSV file is handed over by the operating system to the app the user selected. The developer does not receive or store that file.</li>
-          <li><strong>Support request — only on an explicit user action.</strong> Pressing the corresponding button opens a mail client; the user composes and sends the message content themselves.</li>
+          <li><strong>Export and import — only on an explicit user action.</strong> When the user chooses to export, the app generates a single JSON file (<code>larder-export.json</code>) in its app cache and hands it to the operating system (the system "Share" sheet); the file is received by the app the user selected, and the developer does not receive or store it. The file contains kitchen data, including the products you created and the product names you changed, but no photographs, photo-icons or device identifier; on import, photographs are not restored and a product icon is reset to an emoji. For import, the user picks a JSON file through the system file picker; the import runs on the device only and transfers no data over the network.</li>
+          <li><strong>Support request — only on an explicit user action.</strong> The app has a support screen (Settings → "About" → "Contact support") with two channels: email <code>epaulovich3@gmail.com</code> ("Email us") and a chat with the support bot on Telegram <code>https://t.me/larder_support_bot</code> ("Message on Telegram"). Tapping a channel hands it to the operating system (a mail client or Telegram/browser); the app sends nothing itself, and the user composes and sends the message content.</li>
         </ol>
         <p>The app has no other data transfer channels. It contains no advertising, analytics or third-party tracking SDKs.</p>
       </section>
@@ -93,7 +94,7 @@
         <h2>4. How to withdraw consent and delete data</h2>
         <ul>
           <li><strong>Opting out of AI recognition.</strong> There is no separate switch in the current version: recognition happens only on an explicit press, so it is enough not to use those buttons. All manual input paths remain available and are not restricted in any way.</li>
-          <li><strong>"Delete data on this device"</strong> (Settings → "Danger zone") removes all recipes, pantry items, shopping lists, meal plans, cooking records, household data, the products and recipe categories you created, and the queue of unsent changes. Before you confirm, the app shows how many pending changes will be lost and suggests exporting first.</li>
+          <li><strong>"Delete data on this device"</strong> (Settings → "Danger zone") removes all recipes, pantry items, shopping lists, meal plans, cooking records, household data, the products and recipe categories you created, recipe photos and product photo-icons, and the queue of unsent changes. Before you confirm, the app shows how many pending changes will be lost and suggests exporting first.</li>
           <li><strong>What is kept after that deletion:</strong> the device identifier, the selected interface language, the measurement system, the reference product catalogue shipped with the app and the service synchronisation cursors. The device identifier is kept deliberately: it is tied to the app installation, not to your data. Complete removal is achieved by uninstalling the app.</li>
           <li><strong>Uninstalling the app</strong> from the device deletes all local data, including the items listed above (section 1).</li>
           <li><strong>A request for a copy or for deletion</strong> of data received by the developer is sent to the contact address in section 8 and is processed within 30 calendar days. Because the intermediate service does not store request bodies (section 3), there is no archive of your texts or recordings on the developer's side to delete.</li>
@@ -108,13 +109,14 @@
         <h2>6. Android permissions</h2>
         <p>The app requests the following permissions:</p>
         <ul>
-          <li><strong>internet access (<code>INTERNET</code>)</strong> — required for AI recognition and for opening external links (email, the page of this policy);</li>
+          <li><strong>internet access (<code>INTERNET</code>)</strong> — required for AI recognition and for opening external links (email, Telegram, the page of this policy);</li>
           <li><strong>audio recording (<code>RECORD_AUDIO</code>)</strong> — used only for voice input. It is requested at the moment the microphone button is pressed; if you decline it, voice recognition is unavailable while text input is preserved. No background recording, listening or transmission of audio takes place;</li>
           <li><strong>audio settings modification (<code>MODIFY_AUDIO_SETTINGS</code>)</strong> — accompanies audio recording;</li>
+          <li><strong>camera (<code>CAMERA</code>)</strong> — used only on an explicit user action — taking a photo (recipe photos and product photo-icons). If camera access is not granted, capture is unavailable while picking a photo from the gallery remains available; no capture takes place in the background;</li>
           <li><strong>read and write external storage (<code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>)</strong> — requested only on devices with Android 12 and below (<code>maxSdkVersion="32"</code> restriction) and needed by the system "Share" sheet when exporting. Not requested on Android 13 and newer;</li>
           <li><strong>network state, vibrate and wake lock (<code>ACCESS_NETWORK_STATE</code>, <code>VIBRATE</code>, <code>WAKE_LOCK</code>)</strong> — added by the platform libraries the app is built on. They are not used to identify, track or collect data about the user.</li>
         </ul>
-        <p>The app <strong>does not request</strong> access to location, camera, contacts, calendar, SMS or the call log, does not request the notification permission, access to the installed app list or access to all files, does not request permission to display over other windows, and does not use Accessibility services.</p>
+        <p>The app <strong>does not request</strong> access to location, contacts, calendar, SMS or the call log, does not request the notification permission, access to the installed app list or access to all files, does not request permission to display over other windows, and does not use Accessibility services.</p>
         <p>Transfer of data over unencrypted HTTP is prohibited in the published build: the <code>android:usesCleartextTraffic</code> attribute is not set, and for apps targeting API level 28 and above unencrypted traffic is forbidden by the platform by default. Network requests are made over HTTPS only.</p>
       </section>
       <section id="section-7">
@@ -125,7 +127,7 @@
         <h2>8. Who processes the data and how to contact us</h2>
         <p>The developer of the Larder app.</p>
         <p>Contact address for privacy questions, data deletion requests and complaints: <strong>epaulovich3@gmail.com</strong></p>
-        <p>The same address is used for in-app support requests (Settings → "About" → "Contact support").</p>
+        <p>In-app support is available at Settings → "About" → "Contact support" and offers two channels: email <strong>epaulovich3@gmail.com</strong> ("Email us") and a chat with the support bot on Telegram <strong>https://t.me/larder_support_bot</strong> ("Message on Telegram"). Tapping a channel opens the corresponding external service through the operating system (a mail client or Telegram/browser); the app does not send the message itself — the user composes and sends it.</p>
       </section>
       <section id="section-9">
         <h2>9. Changes to this policy</h2>
